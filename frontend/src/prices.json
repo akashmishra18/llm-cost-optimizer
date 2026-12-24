@@ -1,0 +1,189 @@
+[
+  {
+    "provider": "OpenAI",
+    "model": "gpt-6.3-astra",
+    "tier": "Flagship",
+    "inputPrice": 8,
+    "outputPrice": 40,
+    "cached": 0.4,
+    "batchEligible": true,
+    "source": "https://developers.openai.com/api/docs/pricing",
+    "verified": "2026-12-24"
+  },
+  {
+    "provider": "OpenAI",
+    "model": "gpt-6.1-terra",
+    "tier": "Mid",
+    "inputPrice": 1,
+    "outputPrice": 5,
+    "cached": 0.05,
+    "batchEligible": true,
+    "source": "https://developers.openai.com/api/docs/pricing",
+    "verified": "2026-12-24"
+  },
+  {
+    "provider": "OpenAI",
+    "model": "gpt-6-luna",
+    "tier": "Small",
+    "inputPrice": 0.1,
+    "outputPrice": 0.5,
+    "cached": 0.01,
+    "batchEligible": true,
+    "source": "https://developers.openai.com/api/docs/pricing",
+    "verified": "2026-12-24"
+  },
+  {
+    "provider": "Anthropic",
+    "model": "Claude Opus 4.6",
+    "tier": "Flagship",
+    "inputPrice": 5,
+    "outputPrice": 25,
+    "cached": 0.5,
+    "batchEligible": true,
+    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "verified": "2026-12-24"
+  },
+  {
+    "provider": "Anthropic",
+    "model": "Claude Sonnet 4.6",
+    "tier": "Mid",
+    "inputPrice": 3,
+    "outputPrice": 15,
+    "cached": 0.3,
+    "batchEligible": true,
+    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "verified": "2026-12-24"
+  },
+  {
+    "provider": "Anthropic",
+    "model": "Claude Haiku 4.5",
+    "tier": "Small",
+    "inputPrice": 1,
+    "outputPrice": 5,
+    "cached": 0.1,
+    "batchEligible": true,
+    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "verified": "2026-12-24"
+  },
+  {
+    "provider": "Google Gemini",
+    "model": "gemini-4-carbon",
+    "tier": "Flagship",
+    "inputPrice": 4,
+    "outputPrice": 20,
+    "cached": 0.2,
+    "batchEligible": true,
+    "source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "verified": "2026-12-24"
+  },
+  {
+    "provider": "Google Gemini",
+    "model": "gemini-4-neon",
+    "tier": "Mid",
+    "inputPrice": 3,
+    "outputPrice": 15,
+    "cached": 0.15,
+    "batchEligible": true,
+    "source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "verified": "2026-12-24"
+  },
+  {
+    "provider": "Google Gemini",
+    "model": "gemini-4-hydrogen",
+    "tier": "Small",
+    "inputPrice": 1.5,
+    "outputPrice": 7.5,
+    "cached": 0.075,
+    "batchEligible": true,
+    "source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "verified": "2026-12-24"
+  },
+  {
+    "provider": "Mistral",
+    "model": "Mistral Large 4",
+    "tier": "Flagship",
+    "inputPrice": 0.7,
+    "outputPrice": 2.1,
+    "cached": 0.07,
+    "batchEligible": false,
+    "source": "https://docs.mistral.ai/inference/pricing",
+    "verified": "2026-12-24"
+  },
+  {
+    "provider": "Mistral",
+    "model": "Mistral 5 Flash",
+    "tier": "Mid",
+    "inputPrice": 0.21,
+    "outputPrice": 0.6,
+    "cached": 0.025,
+    "batchEligible": false,
+    "source": "https://docs.mistral.ai/inference/pricing",
+    "verified": "2026-12-24"
+  },
+  {
+    "provider": "Mistral",
+    "model": "Ministral 3 (3B)",
+    "tier": "Small",
+    "inputPrice": 0.1,
+    "outputPrice": 0.1,
+    "cached": null,
+    "batchEligible": false,
+    "source": "https://docs.mistral.ai/inference/pricing",
+    "verified": "2026-12-24"
+  },
+  {
+    "provider": "DeepSeek",
+    "model": "deepseek-v4-pro",
+    "tier": "Flagship",
+    "inputPrice": 1.32,
+    "outputPrice": 3.96,
+    "cached": 0.044,
+    "batchEligible": false,
+    "source": "https://api-docs.deepseek.com/quick_start/pricing",
+    "verified": "2026-12-24"
+  },
+  {
+    "provider": "DeepSeek",
+    "model": "deepseek-flash",
+    "tier": "Small",
+    "inputPrice": 0.3,
+    "outputPrice": 1.2,
+    "cached": 0.006,
+    "batchEligible": false,
+    "source": "https://api-docs.deepseek.com/quick_start/pricing",
+    "verified": "2026-12-24"
+  },
+  {
+    "provider": "Hosted open-weight",
+    "model": "Llama 4 Maverick",
+    "tier": "Flagship",
+    "inputPrice": 0.35,
+    "outputPrice": 1.15,
+    "cached": null,
+    "batchEligible": true,
+    "source": "https://cloud.google.com/model-garden/partner-models/pricing",
+    "verified": "2026-12-24"
+  },
+  {
+    "provider": "Hosted open-weight",
+    "model": "Llama 3.3 70B",
+    "tier": "Mid",
+    "inputPrice": 0.72,
+    "outputPrice": 0.72,
+    "cached": null,
+    "batchEligible": true,
+    "source": "https://cloud.google.com/model-garden/partner-models/pricing",
+    "verified": "2026-12-24"
+  },
+  {
+    "provider": "Hosted open-weight",
+    "model": "Llama 4 Scout",
+    "tier": "Small",
+    "inputPrice": 0.25,
+    "outputPrice": 0.7,
+    "cached": null,
+    "batchEligible": true,
+    "source": "https://cloud.google.com/model-garden/partner-models/pricing",
+    "verified": "2026-12-24"
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "name": "llm-cost-optimizer",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "lint": "biome lint frontend/src/*.ts frontend/src/*.tsx backend/src/*.ts",
+    "dev": "npm run dev --workspace frontend",
+    "build": "npm run build --workspace frontend && npm run build --workspace backend",
+    "test": "vitest run frontend/src backend/src",
+    "typecheck": "npm run typecheck --workspace frontend && npm run typecheck --workspace backend"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@playwright/test": "^1.66.1",
+    "prettier": "^3.10.3",
+    "vitest": "^4.1.12"
+  }
+}
