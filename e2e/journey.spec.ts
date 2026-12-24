@@ -140,3 +140,42 @@ test("illustrative dashboard and reduced motion", async ({ page }) => {
       .poll(() => img.evaluate((i) => (i as HTMLImageElement).naturalWidth))
       .toBeGreaterThan(0);
 });
+for (const width of [390, 1280])
+  test("expand and dismiss steps " + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("http://localhost:5173/#how");
+    const cards = page.locator("#how .photo");
+    const dialog = page.getByRole("dialog");
+    for (const i of [0, 1, 2]) {
+      const card = cards.nth(i);
+      const trigger = card.getByRole("button");
+      const title = (await trigger.innerText()).trim();
+      if (i === 1) {
+        await trigger.focus();
+        await page.keyboard.press("Enter");
+      } else await card.click({ position: { x: 50, y: 60 } });
+      await expect(dialog).toBeVisible();
+      await expect(dialog).toHaveAccessibleName(title);
+      await expect(dialog.locator("aside")).toBeVisible();
+      await dialog.evaluate(async (el) => {
+        await Promise.all(el.getAnimations().map((a) => a.finished));
+      });
+      const rect = await dialog.boundingBox();
+      if (!rect) throw Error("missing dialog");
+      expect(Math.abs(rect.x + rect.width / 2 - width / 2)).toBeLessThan(12);
+      expect(Math.abs(rect.y + rect.height / 2 - 400)).toBeLessThan(12);
+      if (i === 0) await dialog.getByLabel("Close details").click();
+      if (i === 1) await page.keyboard.press("Escape");
+      if (i === 2) await page.mouse.click(4, 4);
+      await expect(dialog).toHaveCount(0);
+      await expect(trigger).toBeFocused();
+    }
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await cards.first().getByRole("button").click();
+    expect(
+      await dialog.evaluate((el) => el.getAnimations({ subtree: true }).length),
+    ).toBe(0);
+    await dialog.getByRole("link").click();
+    await expect(page.getByLabel("Describe your workload")).toBeVisible();
+    await expect(dialog).toHaveCount(0);
+  });

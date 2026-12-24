@@ -1391,6 +1391,7 @@ input[type="checkbox"] {
   margin-right: 6px;
 }
 .photo {
+  position: relative;
   overflow: hidden;
 }
 .photoFrame {
@@ -1462,7 +1463,7 @@ input[type="checkbox"] {
   }
   @supports (animation-timeline: view()) {
     .photo {
-      animation: enter linear both;
+      animation: enter linear backwards;
       animation-timeline: view();
       animation-range: entry 0% entry 55%;
     }
@@ -1603,4 +1604,152 @@ input[type="checkbox"] {
   .site header .icon {
     border: none;
   }
+}
+html:has(.stepDetail[open]) {
+  overflow: hidden;
+}
+.expandStep {
+  display: flex;
+  text-align: left;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  letter-spacing: inherit;
+}
+.expandStep::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.photo:focus-within {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+.expandStep:focus-visible {
+  outline: 0;
+}
+.expandStep svg,
+.stepDetail .lucide {
+  width: 19px;
+  height: 19px;
+}
+.stepDetail {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(650px, 92vw);
+  max-height: 90vh;
+  max-height: 90dvh;
+  max-width: none;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 30px 120px #0006;
+  padding: 0;
+}
+.stepDetail::backdrop {
+  background: rgb(4 10 24/0.62);
+  backdrop-filter: blur(12px) saturate(0.78);
+}
+.detailBody {
+  position: relative;
+}
+.detailBody > img {
+  width: 100%;
+  height: clamp(125px, 28vh, 265px);
+  object-fit: cover;
+}
+.stepDetail .closeDetail {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 40px;
+  height: 40px;
+  background: #081020d9;
+  border: 1px solid #ffffff55;
+}
+.closeDetail .lucide {
+  color: white;
+}
+.detailCopy {
+  padding: clamp(20px, 4vw, 34px);
+}
+.detailCopy h2 {
+  margin: 14px 0;
+  font-size: clamp(25px, 4vw, 34px);
+}
+.detailCopy p {
+  line-height: 1.65;
+}
+.detailCopy aside {
+  margin: 20px 0;
+  padding: 14px 18px;
+  border-left: 3px solid var(--accent);
+  background: var(--tint);
+  border-radius: 0 12px 12px 0;
+  font-size: 14px;
+}
+.detailCopy .primary svg {
+  color: white;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stepDetail[open]::backdrop {
+    animation: veil 0.32s ease-out;
+  }
+  .stepDetail[data-closing]::backdrop {
+    animation: unveil 0.25s ease-in forwards;
+  }
+  .stepDetail[open] .detailCopy {
+    animation: enter 0.32s 0.1s backwards;
+  }
+  .photo:active {
+    scale: 0.985;
+  }
+  .photo,
+  .expandStep svg,
+  .site :is(button, a) .lucide {
+    transition:
+      translate 0.22s,
+      scale 0.22s,
+      transform 0.32s,
+      background-color 0.22s;
+  }
+  .photo:hover .expandStep svg,
+  .expandStep:focus-visible svg {
+    translate: 3px -3px;
+  }
+  .site :is(button, a):hover :is(.lucide-arrow-right, .lucide-chevron-right) {
+    translate: 3px 0;
+  }
+  .site :is(button, a):hover .lucide-arrow-left {
+    translate: -3px 0;
+  }
+  .site :is(input, select, textarea):focus {
+    box-shadow: 0 0 0 5px var(--tint);
+  }
+  .site .links.open,
+  details[open] > p,
+  .workspace [role="alert"],
+  .workspace [role="status"]:not(:empty),
+  .copyLink {
+    animation: enter 0.24s ease-out;
+  }
+}
+@keyframes veil {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes unveil {
+  to {
+    opacity: 0;
+  }
+}
+.detailCopy .primary {
+  margin-top: 0;
 }

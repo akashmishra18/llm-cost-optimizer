@@ -48,3 +48,4 @@ Run npx playwright test e2e.
 - Gemini review, editing and dark mode uses simulated extraction to check two editable workloads, review before calculation, the annual chart and theme persistence.
 - Manual add, remove and validation checks the provider and model cards and blocks calculation when monthly requests are zero.
 - Illustrative dashboard and reduced motion checks the example period control, disabled animations and local photos.
+- Expand and dismiss steps (390 and 1280) covers all three cards, centered positioning, keyboard access, focus return, backdrop clicks, reduced motion and the calculator link.

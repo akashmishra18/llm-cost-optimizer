@@ -12,9 +12,6 @@ import {
   Play,
   Workflow,
   Layers,
-  SlidersHorizontal,
-  FileChartColumn,
-  Boxes,
   LockKeyhole,
   ChevronRight,
 } from "lucide-react";
@@ -27,6 +24,7 @@ import {
   ResponsiveContainer,
   Tooltip,
 } from "recharts";
+import { HowItWorks } from "./HowItWorks";
 import prices from "./prices.json";
 
 export const providers = [...new Set(prices.map((p) => p.provider))];
@@ -320,47 +318,7 @@ export function Landing() {
           </div>
         </div>
       </section>
-      <section className="wrap blockArea" id="how">
-        <small className="over">How it works</small>
-        <h2>From usage to savings in three steps.</h2>
-        <div className="three">
-          {[
-            [
-              SlidersHorizontal,
-              "Describe your workload",
-              "Enter your usage or let Gemini turn a description into editable inputs.",
-            ],
-            [
-              Boxes,
-              "Set your quality bar",
-              "Choose the tasks that need a frontier model and the ones that can run on less.",
-            ],
-            [
-              FileChartColumn,
-              "Review your savings",
-              "See monthly costs side by side and share a report with your team.",
-            ],
-          ].map(([Icon, title, body], i) => (
-            <article className="panel photo" key={String(title)}>
-              <div className="photoFrame">
-                <img
-                  alt=""
-                  src={`/photos/${i + 4}.jpg`}
-                  loading="lazy"
-                  width="860"
-                  height="540"
-                />
-              </div>
-              <div className="between">
-                <Icon />
-                <small>0{i + 1}</small>
-              </div>
-              <h3>{String(title)}</h3>
-              <p>{String(body)}</p>
-            </article>
-          ))}
-        </div>
-      </section>
+      <HowItWorks />
       <section id="features" className="wrap blockArea">
         <small className="over">Optimization tools</small>
         <h2>Know what changes your bill.</h2>

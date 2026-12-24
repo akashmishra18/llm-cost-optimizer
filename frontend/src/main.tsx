@@ -6,6 +6,22 @@ import { PublicReport } from "./Share";
 import { Workspace } from "./Workspace";
 import "./styles.css";
 function App() {
+  useEffect(() => {
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    function feedback(event: MouseEvent) {
+      if (reduced.matches || !(event.target instanceof Element)) return;
+      const control = event.target.closest(
+        'button:not(:disabled),a,summary,input[type="checkbox"]',
+      );
+      if (!control || control.classList.contains("expandStep")) return;
+      control.animate(
+        [{ scale: "1" }, { scale: ".955", offset: 0.34 }, { scale: "1" }],
+        { duration: 245, easing: "ease-out" },
+      );
+    }
+    document.addEventListener("click", feedback, true);
+    return () => document.removeEventListener("click", feedback, true);
+  }, []);
   const id = new URLSearchParams(location.search).get("report");
   const [hash, setHash] = useState(location.hash),
     [menu, toggle] = useState(false),
@@ -35,6 +51,15 @@ function App() {
             ? "Configure workload"
             : "LLM Cost Optimizer"
     } · Meterline`;
+    if (step >= 0 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.querySelector("main")?.animate(
+        [
+          { opacity: 0.4, translate: "0 10px" },
+          { opacity: 1, translate: "0 0" },
+        ],
+        { duration: 260, easing: "ease-out" },
+      );
+    }
     const anchor = document.getElementById(hash.slice(1));
     if (anchor)
       anchor.scrollIntoView({
