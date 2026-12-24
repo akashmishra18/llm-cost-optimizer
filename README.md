@@ -2,7 +2,7 @@
 
 Engineers and founders can compare estimated monthly text API costs, test a model switch or partial routing, and share an anonymous cost summary. The manual calculator runs without accounts or keys.
 
-[Local calculator demo](docs/demo.webm) · Live deployment URL pending
+[Local calculator demo](docs/demo.webm) · [Live calculator](https://llm-cost-optimizer-roan-beta.vercel.app)
 
 ![Landing](docs/start.png)
 ![Workload](docs/input.png)
@@ -34,7 +34,9 @@ Open http://localhost:5173 and check http://localhost:3001/api/health. Health ch
 
 ## Deployment
 
-Connect the repository to Render as a Node web service at repository root. Build with `npm ci && npm run build -w backend`, start with `node backend/dist/server.js`. Configure the backend variables above in Render and use its PORT. Set health path /api/health. On Vercel use repository root, install with `npm ci`, build with `npm run build -w frontend`, output frontend/dist. Set only VITE_API_URL to the HTTPS Render origin without a trailing slash. Set APP_URL on Render to the final Vercel origin. Redeploy and repeat the smoke tests. Set PUBLIC_API_URL to the Render origin. Share /api/reports/UUID/share for dynamic previews. Reapply schema.sql when upgrading. See render.yaml and vercel.json.
+For a single Vercel deployment, use the repository root and the checked-in vercel.json. Leave VITE_API_URL unset. The Express API runs through api/index.mjs. Apply backend/schema.sql to Supabase and add the server variables above to the Vercel production environment. APP_URL and PUBLIC_API_URL default to the Vercel production origin. Redeploy after changing variables. Verify /api/health and test each configured integration separately.
+
+For a separate backend, connect the repository to Render as a Node web service at repository root. Build with `npm ci && npm run build -w backend`, start with `node backend/dist/server.js`. Configure the backend variables above in Render and use its PORT. Set health path /api/health. On Vercel use repository root, install with `npm ci`, build with `npm run build -w frontend`, output frontend/dist. Set only VITE_API_URL to the HTTPS Render origin without a trailing slash. Set APP_URL on Render to the final Vercel origin. Redeploy and repeat the smoke tests. Set PUBLIC_API_URL to the Render origin. Share /api/reports/UUID/share for dynamic previews. Reapply schema.sql when upgrading. See render.yaml and vercel.json.
 
 No live deployment or external delivery has been verified. Confirm release date before submitting the public GitHub and deployment URLs.
 

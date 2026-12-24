@@ -4,6 +4,10 @@ import cors from "cors";
 import { z } from "zod";
 import "dotenv/config";
 import { extractWorkload } from "./extraction.js";
+if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+  process.env.APP_URL ||= `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+  process.env.PUBLIC_API_URL ||= process.env.APP_URL;
+}
 export const app = express();
 app.disable("x-powered-by");
 app.use((_req, res, next) => {
@@ -82,7 +86,7 @@ const errors: express.ErrorRequestHandler = (err, _req, res, _next) => {
   });
 };
 app.use(errors);
-if (process.env.NODE_ENV !== "test")
+if (process.env.NODE_ENV !== "test" && !process.env.VERCEL)
   app.listen(Number(process.env.PORT) || 3001, () =>
     console.log("API listening on 3001"),
   );

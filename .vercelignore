@@ -1,0 +1,11 @@
+.env*
+**/.env*
+**/node_modules
+**/dist
+docs
+e2e
+test-results
+playwright-report
+*.md
+.DS_Store
+.github
