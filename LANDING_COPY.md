@@ -1,6 +1,6 @@
 # Landing copy
 
-**Stop Overpaying for AI.**
+**Stop Overpaying for AI. Optimize Every Token.**
 
 Meterline analyzes your LLM usage, compares model pricing, and shows you exactly where you could save.
 

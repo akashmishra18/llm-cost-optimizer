@@ -1,6 +1,11 @@
+import { useState } from "react";
 import {
   ArrowRight,
-  ArrowDownRight,
+  Wallet,
+  TrendingDown,
+  CalendarDays,
+  Sparkles,
+  Activity,
   ChartNoAxesCombined,
   ShieldCheck,
   Check,
@@ -95,97 +100,167 @@ const trend = [
   optimized: Math.round(current * (0.9 - i * 0.01458333)),
 }));
 function Preview() {
+  const [annual, setAnnual] = useState(false);
+  const metrics = [
+    { title: "Current spend", amount: 12480, icon: Wallet, fraction: 100 },
+    { title: "Optimized spend", amount: 6864, icon: Activity, fraction: 55 },
+    {
+      title: "Estimated savings",
+      amount: 5616,
+      icon: TrendingDown,
+      fraction: 45,
+    },
+    { title: "Savings rate", amount: 45, icon: CalendarDays, fraction: 45 },
+  ];
+
   return (
-    <div className="preview panel">
-      <div className="between">
-        <b className="row">
-          <ChartNoAxesCombined />
-          Cost overview
-        </b>
-        <small className="tag">Illustrative data</small>
-      </div>
-      <div className="previewStats">
-        <p>Monthly savings</p>
-        <div className="row">
-          <strong>$5,616</strong>
-          <span className="gain">
-            <ArrowDownRight />
-            45%
+    <div className="glass" id="product">
+      <div className="sample">
+        <div className="between samplebar">
+          <span className="row">
+            <ChartNoAxesCombined />
+            Cost overview <small>Illustrative data</small>
           </span>
+          <div className="period">
+            {["Monthly", "Annual"].map((label, i) => (
+              <button
+                key={label}
+                type="button"
+                aria-pressed={annual === !!i}
+                onClick={() => setAnnual(!!i)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
-      <div className="chart">
-        <ResponsiveContainer width="100%" height="100%">
-          <AreaChart
-            data={trend}
-            margin={{ left: 0, right: 8, top: 8, bottom: 0 }}
+        <div className="team between">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 600 110"
+            preserveAspectRatio="none"
           >
-            <defs>
-              {["current", "optimized"].map((k, i) => (
-                <linearGradient key={k} id={k} x1="0" x2="0" y1="0" y2="1">
-                  <stop
-                    offset="0%"
-                    stopColor={i ? "#3266ff" : "#9aaaca"}
-                    stopOpacity={i ? 0.35 : 0.2}
-                  />
-                  <stop offset="100%" stopColor="#557fff" stopOpacity={0} />
-                </linearGradient>
-              ))}
-            </defs>
-            <CartesianGrid
-              vertical={false}
-              stroke="var(--line)"
-              strokeDasharray="4 4"
-            />
-            <XAxis
-              dataKey="day"
-              ticks={[1, 5, 9, 13, 17, 21, 25]}
-              tickFormatter={(d) => `Jun ${d}`}
-              axisLine={false}
-              tickLine={false}
-              tickMargin={10}
-              padding={{ left: 6, right: 13 }}
-            />
-            <YAxis
-              width={42}
-              ticks={[0, 4000, 8000, 12000]}
-              tickFormatter={(n) => (n ? `$${n / 1000}k` : "$0")}
-              axisLine={false}
-              tickLine={false}
-            />
-            <Tooltip
-              labelFormatter={(d) => `Jun ${d}`}
-              formatter={(n) => `$${Number(n).toLocaleString("en-US")}`}
-            />
-            <Area
-              isAnimationActive={false}
-              dataKey="current"
-              name="Current"
-              type="monotone"
-              stroke="#98a5bc"
-              strokeDasharray="6 4"
-              strokeWidth={2.5}
-              fill="url(#current)"
-            />
-            <Area
-              isAnimationActive={false}
-              name="Optimized"
-              dataKey="optimized"
-              type="monotone"
-              stroke="var(--accent)"
-              strokeWidth={3}
-              fill="url(#optimized)"
-            />
-          </AreaChart>
-        </ResponsiveContainer>
-      </div>
-      <div className="legend">
-        <span>
-          Current spend<b>$12,480</b>
-        </span>
-        <span>
-          Optimized spend<b>$6,864</b>
-        </span>
+            {Array.from({ length: 24 }, (_, i) => (
+              <path
+                key={i}
+                fill="none"
+                stroke="currentColor"
+                strokeWidth=".9"
+                d={`M0 ${5 + i * 4} C150 ${-130 + i * 13} 190 ${270 - i * 11} 320 ${62 - i} S475 ${5 + i * 9} 600 ${100 - i * 5}`}
+              />
+            ))}
+          </svg>
+          <div className="row">
+            <img alt="" src="/photos/0.jpg" width="46" height="46" />
+            <div>
+              <b>Engineering workspace</b>
+              <small>3 workloads · 4 models</small>
+            </div>
+          </div>
+          <div className="faces">
+            {[1, 2, 3].map((i) => (
+              <img
+                key={i}
+                src={`/photos/${i}.jpg`}
+                width="32"
+                height="32"
+                alt=""
+              />
+            ))}
+          </div>
+        </div>
+        <div className="tiles">
+          {metrics.map(({ title, amount, icon: Icon, fraction }) => (
+            <div key={title}>
+              <span className="row">
+                <Icon />
+                {title}
+              </span>
+              <strong key={String(annual)}>
+                {title === "Savings rate"
+                  ? "45%"
+                  : `$${(amount * (annual ? 12 : 1)).toLocaleString("en-US")}`}
+              </strong>
+              <div className="meter">
+                <i style={{ width: `${fraction}%` }} />
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="chartPanel">
+          <div className="between">
+            <b>Cumulative spend · June</b>
+            <div className="row">
+              <span>Current</span>
+              <span>Optimized</span>
+            </div>
+          </div>
+          <div className="chart">
+            <ResponsiveContainer width="100%" height="100%">
+              <AreaChart
+                data={trend}
+                margin={{ left: 0, right: 8, top: 8, bottom: 0 }}
+              >
+                <defs>
+                  {["current", "optimized"].map((k, i) => (
+                    <linearGradient key={k} id={k} x1="0" x2="0" y1="0" y2="1">
+                      <stop
+                        offset="0%"
+                        stopColor={i ? "#3266ff" : "#9aaaca"}
+                        stopOpacity={i ? 0.35 : 0.2}
+                      />
+                      <stop offset="100%" stopColor="#557fff" stopOpacity={0} />
+                    </linearGradient>
+                  ))}
+                </defs>
+                <CartesianGrid
+                  vertical={false}
+                  stroke="var(--line)"
+                  strokeDasharray="4 4"
+                />
+                <XAxis
+                  dataKey="day"
+                  ticks={[1, 5, 9, 13, 17, 21, 25]}
+                  tickFormatter={(d) => `Jun ${d}`}
+                  axisLine={false}
+                  tickLine={false}
+                  tickMargin={10}
+                  padding={{ left: 6, right: 13 }}
+                />
+                <YAxis
+                  width={42}
+                  ticks={[0, 4000, 8000, 12000]}
+                  tickFormatter={(n) => (n ? `$${n / 1000}k` : "$0")}
+                  axisLine={false}
+                  tickLine={false}
+                />
+                <Tooltip
+                  labelFormatter={(d) => `Jun ${d}`}
+                  formatter={(n) => `$${Number(n).toLocaleString("en-US")}`}
+                />
+                <Area
+                  isAnimationActive={false}
+                  dataKey="current"
+                  name="Current"
+                  type="monotone"
+                  stroke="#b8c7ed"
+                  strokeDasharray="6 4"
+                  strokeWidth={2.5}
+                  fill="url(#current)"
+                />
+                <Area
+                  isAnimationActive={false}
+                  name="Optimized"
+                  dataKey="optimized"
+                  type="monotone"
+                  stroke="#699bff"
+                  strokeWidth={3}
+                  fill="url(#optimized)"
+                />
+              </AreaChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
       </div>
     </div>
   );
@@ -197,12 +272,12 @@ export function Landing() {
         <div className="wrap heroGrid">
           <div>
             <span className="eyebrow">
-              <span className="pulse" /> LLM Cost Optimizer
+              <Sparkles /> AI-powered cost optimization
             </span>
             <h1>
-              Stop Overpaying
+              Stop Overpaying for AI.
               <br />
-              <em>for AI.</em>
+              <em>Optimize Every Token.</em>
             </h1>
             <p>
               Meterline analyzes your LLM usage, compares model pricing, and
@@ -266,7 +341,16 @@ export function Landing() {
               "See monthly costs side by side and share a report with your team.",
             ],
           ].map(([Icon, title, body], i) => (
-            <article className="panel" key={String(title)}>
+            <article className="panel photo" key={String(title)}>
+              <div className="photoFrame">
+                <img
+                  alt=""
+                  src={`/photos/${i + 4}.jpg`}
+                  loading="lazy"
+                  width="860"
+                  height="540"
+                />
+              </div>
               <div className="between">
                 <Icon />
                 <small>0{i + 1}</small>

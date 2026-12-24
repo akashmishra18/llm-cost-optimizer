@@ -11,7 +11,7 @@ function App() {
     [menu, toggle] = useState(false),
     [dark, setDark] = useState(() => {
       try {
-        return localStorage.getItem("theme") === "dark";
+        return localStorage.getItem("theme") !== "light";
       } catch {
         return false;
       }
@@ -36,18 +36,26 @@ function App() {
             : "LLM Cost Optimizer"
     } · Meterline`;
     const anchor = document.getElementById(hash.slice(1));
-    if (anchor) anchor.scrollIntoView();
+    if (anchor)
+      anchor.scrollIntoView({
+        behavior: matchMedia("(prefers-reduced-motion:reduce)").matches
+          ? "instant"
+          : "smooth",
+      });
     else {
       window.scrollTo(0, 0);
       document.querySelector("main")?.focus({ preventScroll: true });
     }
   }, [hash, id, step]);
   return (
-    <div className={dark ? "site dark" : "site"}>
+    <div
+      className={`site ${dark ? "dark" : ""} ${step < 0 && id === null ? "home" : ""}`}
+    >
       <header>
         <nav className="wrap between">
           <Logo />
           <div className={menu ? "links open" : "links"} id="navigation">
+            <a href="/#product">Product</a>
             <a href="/#how">How it works</a>
             <a href="/#features">Features</a>
             <a href="/#providers">Providers</a>

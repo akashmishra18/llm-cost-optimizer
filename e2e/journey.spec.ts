@@ -85,6 +85,10 @@ test("Gemini review, editing and dark mode", async ({ page }) => {
     }),
   );
   await page.goto("http://localhost:5173/#calculator");
+  await expect(page.locator(".site")).toHaveClass(/dark/);
+  await page.getByLabel("Toggle dark mode").click();
+  await page.reload();
+  await expect(page.locator(".site")).not.toHaveClass(/dark/);
   await page.getByLabel("Toggle dark mode").click();
   await page.getByLabel("Describe your workload").fill("Two support workloads");
   await page.getByText("Extract with Gemini").click();
@@ -116,4 +120,23 @@ test("manual add, remove and validation", async ({ page }) => {
   await page.getByText("Review workloads").click();
   await expect(page.getByText("Calculate savings")).toBeDisabled();
   await expect(page.getByRole("alert")).toBeVisible();
+});
+test("illustrative dashboard and reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("http://localhost:5173");
+  await page.getByRole("button", { name: "Annual" }).click();
+  await expect(page.locator(".tiles")).toContainText("$67,392");
+  await expect(page.locator(".hero")).toHaveCSS("animation-name", "none");
+  expect(
+    await page
+      .locator(".hero")
+      .evaluate((el) => el.getAnimations({ subtree: true }).length),
+  ).toBe(0);
+  await page.getByRole("button", { name: "Monthly" }).click();
+  await expect(page.locator(".tiles")).toContainText("$5,616");
+  await page.getByText("See How It Works").click();
+  for (const img of await page.locator(".photo img").all())
+    await expect
+      .poll(() => img.evaluate((i) => (i as HTMLImageElement).naturalWidth))
+      .toBeGreaterThan(0);
 });
