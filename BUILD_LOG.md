@@ -2,6 +2,8 @@
 
 The assignment was released on December 21, 2026. This log counts release day as Day 1. The only documented development date so far is December 24. No commits appear for December 21–23. Hours and any work or time off on those dates remain unconfirmed.
 
+The first six commits were developed locally and pushed to GitHub together after the calculator and dashboard were working. The [first CI run](https://github.com/akashmishra18/llm-cost-optimizer/actions/runs/51516810261) checked that batch. The Vercel deployment changes followed in a separate push.
+
 ## Day 4 — 2026-12-24
 **Hours worked:** Unrecorded. Commit timestamps alone cannot establish time worked.
 
