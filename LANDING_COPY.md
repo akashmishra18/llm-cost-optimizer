@@ -1,10 +1,10 @@
 # Landing copy
 
-**Make every token work harder.**
+**Stop Overpaying for AI.**
 
-Compare model costs, test caching and routing, and see what your team could save each month.
+Meterline analyzes your LLM usage, compares model pricing, and shows you exactly where you could save.
 
-**Start calculating →**
+**Analyze Your Workload →**
 
 ## Social proof (mock layout)
 

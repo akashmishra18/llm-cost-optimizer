@@ -1,16 +1,24 @@
 import { test, expect } from "@playwright/test";
 test.use({ channel: "chrome" });
-for (const width of [390, 1280])
+for (const width of [390, 820, 1280])
   test("calculator " + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 850 });
     await page.goto("http://localhost:5173");
-    await page.getByText("Start calculating", { exact: false }).click();
+    await page
+      .getByText("Analyze Your Workload", { exact: false })
+      .first()
+      .click();
     await page.getByLabel("Describe your workload").fill("test");
     await page.getByText("Extract with Gemini").click();
     await expect(page.getByRole("status")).toContainText("manual");
+    await page.getByText("Continue to usage").click();
     await page.getByLabel(/Automatically switch/).uncheck();
-    await page.getByLabel(/Routed requests/).fill("50");
-    await page.reload();await expect(page.getByLabel(/Routed requests/)).toHaveValue("50");
+    await page.getByRole("spinbutton", { name: /Routed requests/ }).fill("50");
+    await page.reload();
+    await expect(
+      page.getByRole("spinbutton", { name: /Routed requests/ }),
+    ).toHaveValue("50");
+    await page.getByText("Review workloads").click();
     await page.getByText("Calculate savings").click();
     await expect(page.locator(".recharts-surface").first()).toBeVisible();
     await expect(page.locator(".offer")).toHaveCount(3);
@@ -26,7 +34,25 @@ for (const width of [390, 1280])
               '<meta http-equiv="refresh" content="0;url=/?report=' + id + '">',
           })
         : route.fulfill({
-            json: { id, current_cost: 100, optimized: 40, accepted: true },
+            json: {
+              id,
+              current_cost: 100,
+              optimized: 40,
+              accepted: true,
+              company: "Private Corp",
+              email: "qa@example.org",
+              lines: [
+                {
+                  model: "gpt-6.3-astra",
+                  target: "Claude Sonnet 4.6",
+                  requests: 10000,
+                  input: 800,
+                  output: 200,
+                  percent: 50,
+                  savings: 60,
+                },
+              ],
+            },
           }),
     );
     await page.getByText("Save and create link").click();
@@ -35,4 +61,59 @@ for (const width of [390, 1280])
     await expect(page.getByText("Email accepted for delivery.")).toBeVisible();
     await page.locator('a[href$="/share"]').click();
     await expect(page.getByText(/720.00/)).toBeVisible();
+    await expect(page.getByText(/Route 50%/)).toBeVisible();
+    await expect(page.locator("body")).not.toContainText(
+      /Private Corp|qa@example.org/,
+    );
   });
+test("Gemini review, editing and dark mode", async ({ page }) => {
+  await page.route("**/api/extract", (route) =>
+    route.fulfill({
+      json: {
+        workloads: ["Claude Sonnet 4.6", "Mistral Large 4"].map((model) => ({
+          model,
+          input: 800,
+          output: 200,
+          requests: 40000,
+          cache: 30,
+          batch: 10,
+          task: "Chat",
+          quality: "Good enough is fine",
+          inferred: ["input"],
+        })),
+      },
+    }),
+  );
+  await page.goto("http://localhost:5173/#calculator");
+  await page.getByLabel("Toggle dark mode").click();
+  await page.getByLabel("Describe your workload").fill("Two support workloads");
+  await page.getByText("Extract with Gemini").click();
+  await expect(page.getByText(/Inferred or defaulted/)).toBeVisible();
+  await page.getByRole("button", { name: "Workload 2" }).click();
+  await page.getByText("Continue to usage").click();
+  await page.getByLabel(/Input tokens/).fill("900");
+  await page.getByText("Review workloads").click();
+  await expect(page.getByText(/900 input/)).toBeVisible();
+  await expect(page.locator(".metrics")).toHaveCount(0);
+  await page.getByText("Calculate savings").click();
+  await expect(page.locator(".recommendation")).toHaveCount(2);
+  await page.getByRole("button", { name: "Annual" }).click();
+  await expect(page.getByRole("button", { name: "Annual" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await page.reload();
+  await expect(page.locator(".site")).toHaveClass(/dark/);
+});
+test("manual add, remove and validation", async ({ page }) => {
+  await page.goto("http://localhost:5173/#calculator");
+  await page.getByText("Add workload").click();
+  await page.getByLabel("Remove workload").click();
+  await page.getByRole("button", { name: "Anthropic", exact: true }).click();
+  await page.getByRole("button", { name: /Claude Haiku 4.5/ }).click();
+  await page.getByText("Continue to usage").click();
+  await page.getByLabel("Monthly requests").fill("0");
+  await page.getByText("Review workloads").click();
+  await expect(page.getByText("Calculate savings")).toBeDisabled();
+  await expect(page.getByRole("alert")).toBeVisible();
+});

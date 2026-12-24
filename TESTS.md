@@ -43,4 +43,7 @@ Run npm test for the following cases.
 Run npx playwright test e2e.
 
 - Calculator 390 covers mobile overflow, manual fallback, reload, calculation, simulated email and sharing.
+- Calculator 820 checks the same workflow at tablet width.
 - Calculator 1280 checks the same workflow on desktop.
+- Gemini review, editing and dark mode uses simulated extraction to check two editable workloads, review before calculation, the annual chart and theme persistence.
+- Manual add, remove and validation checks the provider and model cards and blocks calculation when monthly requests are zero.
