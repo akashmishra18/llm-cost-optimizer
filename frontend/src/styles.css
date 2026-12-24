@@ -337,8 +337,36 @@ small {
 .blockArea {
   padding: 80px 0;
 }
-.blockArea + .blockArea {
-  border-top: 1px solid var(--line);
+.tools {
+  --sky: #bce6ff;
+  --sky-edge: #ecf8ff;
+  --sky-border: #b8dbf5;
+  --sky-icon: #126dc5;
+  background:
+    radial-gradient(ellipse at 85% 8%, var(--sky), transparent 65%),
+    linear-gradient(145deg, var(--sky-edge), var(--sky) 135%);
+  border-block: 1px solid var(--sky-border);
+}
+.dark .tools {
+  --sky: #134978;
+  --sky-edge: #0a192d;
+  --sky-border: #326289;
+  --sky-icon: #83ceff;
+}
+.tools .over {
+  color: var(--sky-icon);
+}
+.tools .panel {
+  border-color: var(--sky-border);
+  box-shadow: 0 8px 24px rgb(12 70 125 / 8%);
+}
+.tools .panel > svg {
+  width: 48px;
+  height: 48px;
+  padding: 11px;
+  background: var(--sky-edge);
+  border-radius: 14px;
+  color: var(--sky-icon);
 }
 .blockArea h2 {
   font-size: clamp(30px, 3vw, 40px);

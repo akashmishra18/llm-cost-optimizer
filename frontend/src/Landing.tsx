@@ -319,38 +319,40 @@ export function Landing() {
         </div>
       </section>
       <HowItWorks />
-      <section id="features" className="wrap blockArea">
-        <small className="over">Optimization tools</small>
-        <h2>Know what changes your bill.</h2>
-        <div className="three">
-          {[
-            [
-              Workflow,
-              "Model routing",
-              "Test the effect of sending simpler requests to a lower-cost model.",
-            ],
-            [
-              Layers,
-              "Caching and batch pricing",
-              "Estimate discounts on repeated prompts and jobs that can wait.",
-            ],
-            [
-              LockKeyhole,
-              "Controlled sharing",
-              "Publish cost and usage figures without contact details or custom names.",
-            ],
-          ].map(([Icon, title, body]) => (
-            <article key={String(title)}>
-              <Icon />
-              <h3>{String(title)}</h3>
-              <p>{String(body)}</p>
-            </article>
-          ))}
+      <section id="features" className="blockArea tools">
+        <div className="wrap">
+          <small className="over">Optimization tools</small>
+          <h2>Know what changes your bill.</h2>
+          <div className="three">
+            {[
+              [
+                Workflow,
+                "Model routing",
+                "Test the effect of sending simpler requests to a lower-cost model.",
+              ],
+              [
+                Layers,
+                "Caching and batch pricing",
+                "Estimate discounts on repeated prompts and jobs that can wait.",
+              ],
+              [
+                LockKeyhole,
+                "Controlled sharing",
+                "Publish cost and usage figures without contact details or custom names.",
+              ],
+            ].map(([Icon, title, body]) => (
+              <article className="panel" key={String(title)}>
+                <Icon />
+                <h3>{String(title)}</h3>
+                <p>{String(body)}</p>
+              </article>
+            ))}
+          </div>
+          <a className="primary" href="#calculator">
+            Analyze Your Workload
+            <ChevronRight />
+          </a>
         </div>
-        <a className="primary" href="#calculator">
-          Analyze Your Workload
-          <ChevronRight />
-        </a>
       </section>
     </>
   );
