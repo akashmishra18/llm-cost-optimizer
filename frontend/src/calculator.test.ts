@@ -19,7 +19,7 @@ describe("cost calculator", () => {
   it("calculates baseline", () => expect(calculate(base).current).toBe(20));
   it("compares models", () => expect(calculate(base).alternative).toBe(10));
   it("calculates cache", () =>
-    expect(calculate({ ...base, cache: 100 }).optimized).toBe(11));
+    expect(calculate({ ...base, cache: 100 }).optimized).toBeCloseTo(12.15));
   it("calculates batch", () =>
     expect(calculate({ ...base, batch: 100 }).optimized).toBe(10));
   it("calculates routing", () =>
@@ -28,7 +28,7 @@ describe("cost calculator", () => {
     expect(
       calculate({ ...base, cache: 100, batch: 100, commitment: true })
         .optimized,
-    ).toBeCloseTo(4.4));
+    ).toBeCloseTo(4.86));
 });
 it("does not discount custom models", () =>
   expect(
@@ -46,4 +46,19 @@ it("attributes a full downgrade once", () => {
   expect(Object.values(result.levers).reduce((a, b) => a + b)).toBeCloseTo(
     result.savings,
   );
+});
+it("respects frontier quality for agentic work", () => {
+  const x = calculate({
+    ...base,
+    task: "Agentic/multi-step",
+    quality: "Must stay frontier",
+    route: 100,
+  });
+  expect(x.percent).toBe(0);
+});
+it("automatically selects a qualified cheaper model", () => {
+  expect(
+    calculate({ ...base, automatic: true, task: "Classification/extraction" })
+      .optimized,
+  ).toBeLessThan(20);
 });

@@ -1,3 +1,3 @@
 # Customer conversations
 
-No interviews recorded. Conduct real interviews with permission. Record date, anonymized role, current workflow, last billing surprise, evidence of switching constraints and agreed follow-up. Ask how the team validates quality and who would act on a shared estimate. Keep contact details out of this file.
+Zero verified interviews. Conduct three real 10–15 minute conversations with LLM API buyers. Write 150–300 words each with name or initials, role, company stage, approximate spend, three or more verbatim quotes, the surprise and the product decision it changed.

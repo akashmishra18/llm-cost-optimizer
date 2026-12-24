@@ -1,9 +1,23 @@
 # Landing copy
 
-Make every token work harder.
+**Make every token work harder.**
 
-Explore how model selection, caching, batch processing and routing could change your LLM costs.
+Compare model costs, test caching and routing, and see what your team could save each month.
 
-Start calculating →
+**Start calculating →**
 
-Shared summaries expose only cost totals and savings to anyone with the link.
+## Social proof (mock layout)
+
+[Customer role] · [Verified result] · [Approved attribution]. No endorsement collected.
+
+## FAQ
+
+**Is my data stored?** Your browser keeps drafts. Saved reports store model and usage details. Contact details stay private.
+
+**How accurate is this?** Check the published prices, token counts and discount assumptions against your invoice.
+
+**Do I need a key?** Manual estimates require none.
+
+**Who can see my report?** Anyone with the link can see models, volumes and savings. Custom names are hidden.
+
+**Will a cheaper model work?** Test representative examples before switching.

@@ -8,7 +8,9 @@
     "cached": 0.4,
     "batchEligible": true,
     "source": "https://developers.openai.com/api/docs/pricing",
-    "verified": "2026-12-24"
+    "verified": "2026-12-24",
+    "write": 10,
+    "skills": "333333"
   },
   {
     "provider": "OpenAI",
@@ -19,7 +21,9 @@
     "cached": 0.05,
     "batchEligible": true,
     "source": "https://developers.openai.com/api/docs/pricing",
-    "verified": "2026-12-24"
+    "verified": "2026-12-24",
+    "write": 1.25,
+    "skills": "222222"
   },
   {
     "provider": "OpenAI",
@@ -30,7 +34,9 @@
     "cached": 0.01,
     "batchEligible": true,
     "source": "https://developers.openai.com/api/docs/pricing",
-    "verified": "2026-12-24"
+    "verified": "2026-12-24",
+    "write": 0.125,
+    "skills": "121111"
   },
   {
     "provider": "Anthropic",
@@ -41,7 +47,9 @@
     "cached": 0.5,
     "batchEligible": true,
     "source": "https://platform.claude.com/docs/en/about-claude/pricing",
-    "verified": "2026-12-24"
+    "verified": "2026-12-24",
+    "write": 6.25,
+    "skills": "333333"
   },
   {
     "provider": "Anthropic",
@@ -52,7 +60,9 @@
     "cached": 0.3,
     "batchEligible": true,
     "source": "https://platform.claude.com/docs/en/about-claude/pricing",
-    "verified": "2026-12-24"
+    "verified": "2026-12-24",
+    "write": 3.75,
+    "skills": "222222"
   },
   {
     "provider": "Anthropic",
@@ -63,7 +73,9 @@
     "cached": 0.1,
     "batchEligible": true,
     "source": "https://platform.claude.com/docs/en/about-claude/pricing",
-    "verified": "2026-12-24"
+    "verified": "2026-12-24",
+    "write": 1.25,
+    "skills": "121111"
   },
   {
     "provider": "Google Gemini",
@@ -74,7 +86,9 @@
     "cached": 0.2,
     "batchEligible": true,
     "source": "https://ai.google.dev/gemini-api/docs/pricing",
-    "verified": "2026-12-24"
+    "verified": "2026-12-24",
+    "write": null,
+    "skills": "333333"
   },
   {
     "provider": "Google Gemini",
@@ -85,7 +99,9 @@
     "cached": 0.15,
     "batchEligible": true,
     "source": "https://ai.google.dev/gemini-api/docs/pricing",
-    "verified": "2026-12-24"
+    "verified": "2026-12-24",
+    "write": null,
+    "skills": "222222"
   },
   {
     "provider": "Google Gemini",
@@ -96,7 +112,9 @@
     "cached": 0.075,
     "batchEligible": true,
     "source": "https://ai.google.dev/gemini-api/docs/pricing",
-    "verified": "2026-12-24"
+    "verified": "2026-12-24",
+    "write": null,
+    "skills": "121111"
   },
   {
     "provider": "Mistral",
@@ -105,9 +123,11 @@
     "inputPrice": 0.7,
     "outputPrice": 2.1,
     "cached": 0.07,
-    "batchEligible": false,
+    "batchEligible": true,
     "source": "https://docs.mistral.ai/inference/pricing",
-    "verified": "2026-12-24"
+    "verified": "2026-12-24",
+    "write": null,
+    "skills": "232222"
   },
   {
     "provider": "Mistral",
@@ -116,9 +136,11 @@
     "inputPrice": 0.21,
     "outputPrice": 0.6,
     "cached": 0.025,
-    "batchEligible": false,
+    "batchEligible": true,
     "source": "https://docs.mistral.ai/inference/pricing",
-    "verified": "2026-12-24"
+    "verified": "2026-12-24",
+    "write": null,
+    "skills": "222222"
   },
   {
     "provider": "Mistral",
@@ -127,9 +149,11 @@
     "inputPrice": 0.1,
     "outputPrice": 0.1,
     "cached": null,
-    "batchEligible": false,
+    "batchEligible": true,
     "source": "https://docs.mistral.ai/inference/pricing",
-    "verified": "2026-12-24"
+    "verified": "2026-12-24",
+    "write": null,
+    "skills": "121111"
   },
   {
     "provider": "DeepSeek",
@@ -140,7 +164,9 @@
     "cached": 0.044,
     "batchEligible": false,
     "source": "https://api-docs.deepseek.com/quick_start/pricing",
-    "verified": "2026-12-24"
+    "verified": "2026-12-24",
+    "write": null,
+    "skills": "232222"
   },
   {
     "provider": "DeepSeek",
@@ -151,7 +177,9 @@
     "cached": 0.006,
     "batchEligible": false,
     "source": "https://api-docs.deepseek.com/quick_start/pricing",
-    "verified": "2026-12-24"
+    "verified": "2026-12-24",
+    "write": null,
+    "skills": "121111"
   },
   {
     "provider": "Hosted open-weight",
@@ -162,7 +190,9 @@
     "cached": null,
     "batchEligible": true,
     "source": "https://cloud.google.com/model-garden/partner-models/pricing",
-    "verified": "2026-12-24"
+    "verified": "2026-12-24",
+    "write": null,
+    "skills": "232222"
   },
   {
     "provider": "Hosted open-weight",
@@ -173,7 +203,9 @@
     "cached": null,
     "batchEligible": true,
     "source": "https://cloud.google.com/model-garden/partner-models/pricing",
-    "verified": "2026-12-24"
+    "verified": "2026-12-24",
+    "write": null,
+    "skills": "222222"
   },
   {
     "provider": "Hosted open-weight",
@@ -184,6 +216,73 @@
     "cached": null,
     "batchEligible": true,
     "source": "https://cloud.google.com/model-garden/partner-models/pricing",
-    "verified": "2026-12-24"
+    "verified": "2026-12-24",
+    "write": null,
+    "skills": "121111"
+  },
+  {
+    "provider": "Anthropic",
+    "model": "Claude Fable 5.2",
+    "tier": "Flagship",
+    "inputPrice": 8,
+    "outputPrice": 40,
+    "cached": 0.2,
+    "batchEligible": true,
+    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "verified": "2026-12-24",
+    "write": 10,
+    "skills": "333333"
+  },
+  {
+    "provider": "Anthropic",
+    "model": "Claude Opus 5.6",
+    "tier": "Flagship",
+    "inputPrice": 4,
+    "outputPrice": 20,
+    "cached": 0.2,
+    "batchEligible": true,
+    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "verified": "2026-12-24",
+    "write": 5,
+    "skills": "333333"
+  },
+  {
+    "provider": "Anthropic",
+    "model": "Claude Sonnet 5.6",
+    "tier": "Mid",
+    "inputPrice": 2,
+    "outputPrice": 10,
+    "cached": 0.1,
+    "batchEligible": true,
+    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "verified": "2026-12-24",
+    "write": 2.5,
+    "skills": "222222"
+  },
+  {
+    "provider": "Anthropic",
+    "model": "Claude Haiku 5.5",
+    "tier": "Small",
+    "inputPrice": 0.1,
+    "outputPrice": 0.5,
+    "cached": 0.01,
+    "batchEligible": true,
+    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "verified": "2026-12-24",
+    "write": 0.125,
+    "skills": "121111"
+  },
+  {
+    "provider": "Mistral",
+    "model": "Mistral 5 Nano",
+    "tier": "Small",
+    "inputPrice": 0.105,
+    "outputPrice": 0.3,
+    "cached": 0.0125,
+    "batchEligible": true,
+    "source": "https://docs.mistral.ai/inference/pricing",
+    "verified": "2026-12-24",
+    "write": null,
+    "skills": "121111"
   }
 ]

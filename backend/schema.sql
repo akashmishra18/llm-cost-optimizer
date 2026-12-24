@@ -8,10 +8,12 @@ revoke all on public.reports,public.leads,public.ai_usage from anon,authenticate
 grant select,insert,update on public.reports,public.leads,public.ai_usage to service_role;
 create or replace function public.reserve_ai(cap integer) returns boolean language plpgsql as $$
 begin
- if cap is null or cap<1 then return false; end if;
+ if cap is null or cap<1 or cap>50 then return false; end if;
  insert into public.ai_usage values ((now() at time zone 'UTC')::date,1)
  on conflict(day) do update set calls=ai_usage.calls+1 where ai_usage.calls<cap;
  return found;
 end $$;
 revoke execute on function public.reserve_ai(integer) from public,anon,authenticated;
 grant execute on function public.reserve_ai(integer) to service_role;
+alter table public.reports add column if not exists lines jsonb not null default '[]';
+alter table public.leads add column if not exists company text, add column if not exists role text, add column if not exists band text, add column if not exists interest text;

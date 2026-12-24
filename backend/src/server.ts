@@ -5,6 +5,15 @@ import { z } from "zod";
 import "dotenv/config";
 import { extractWorkload } from "./extraction.js";
 export const app = express();
+app.disable("x-powered-by");
+app.use((_req, res, next) => {
+  res.set({
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "no-referrer",
+    "Cache-Control": "no-store",
+  });
+  next();
+});
 app.use(cors({ origin: process.env.APP_URL || "http://localhost:5173" }));
 app.use(express.json({ limit: "24kb" }));
 app.use("/api/reports", reports);
@@ -13,7 +22,14 @@ app.get("/api/health", (_, res) =>
 );
 app.post("/api/extract", limit(10), async (req, res) => {
   const parsed = z
-    .object({ description: z.string().trim().min(1).max(4000) })
+    .object({
+      description: z
+        .string()
+        .trim()
+        .min(1)
+        .max(4000)
+        .refine((t) => Buffer.byteLength(t) <= 4000),
+    })
     .safeParse(req.body);
   if (!parsed.success)
     return res
@@ -28,13 +44,13 @@ app.post("/api/extract", limit(10), async (req, res) => {
     .number()
     .int()
     .min(0)
-    .max(10000)
+    .max(50)
     .parse(process.env.AI_DAILY_LIMIT ?? 50);
   if ((await db("rpc/reserve_ai", { cap })) !== true)
     return res.status(429).json({ error: "Daily AI limit reached." });
   try {
     return res.json({
-      workload: await extractWorkload(parsed.data.description, key),
+      workloads: await extractWorkload(parsed.data.description, key),
     });
   } catch {
     return res

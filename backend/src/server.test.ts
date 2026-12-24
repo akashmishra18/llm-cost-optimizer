@@ -10,7 +10,7 @@ describe("health API", () => {
 });
 import { afterEach, vi } from "vitest";
 const id = "eb4a2a1c-da70-411a-98fd-090be947d651";
-const row = { id, current_cost: 100, optimized: 40 };
+const row = { id, lines: [], current_cost: 100, optimized: 40 };
 afterEach(() => {
   vi.unstubAllGlobals();
   vi.unstubAllEnvs();
@@ -52,6 +52,7 @@ it("rejects bad recipients", async () => {
     .expect(400);
 });
 it("builds links using configured origin", async () => {
+  vi.stubEnv("PUBLIC_API_URL", "https://api.example.org");
   vi.stubEnv("APP_URL", "https://app.example.org");
   vi.stubEnv("RESEND_API_KEY", "test");
   vi.stubEnv("EMAIL_FROM", "a@example.org");
@@ -64,6 +65,36 @@ it("builds links using configured origin", async () => {
     .send({ email: "recipient@example.org" })
     .expect(200);
   expect(call.mock.calls[2][1].body).toContain(
-    `https://app.example.org/?report=${id}`,
+    `https://api.example.org/api/reports/${id}/share`,
   );
+});
+it("serves a numeric card and PNG without private fields", async () => {
+  mock().mockImplementation(() => Promise.resolve(Response.json([row])));
+  const result = await request(app).get(`/api/reports/${id}/share`).expect(200);
+  expect(result.text).toContain("twitter:image");
+  expect(result.text).toContain("$60.00");
+  const png = await request(app)
+    .get(`/api/reports/${id}/share.png`)
+    .expect(200);
+  expect(png.body.subarray(1, 4).toString()).toBe("PNG");
+});
+it("rejects arbitrary names in shared workloads", async () => {
+  await request(app)
+    .post("/api/reports")
+    .send({
+      current_cost: 1,
+      optimized: 0,
+      lines: [
+        {
+          model: "Private Company",
+          target: "Custom",
+          requests: 1,
+          input: 1,
+          output: 0,
+          savings: 1,
+          percent: 0,
+        },
+      ],
+    })
+    .expect(400);
 });

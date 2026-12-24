@@ -12,6 +12,7 @@
     "cors": "latest",
     "dotenv": "latest",
     "express": "latest",
+    "sharp": "^0.35.6",
     "supertest": "latest",
     "zod": "latest"
   },

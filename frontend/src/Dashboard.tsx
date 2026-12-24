@@ -7,8 +7,8 @@ import {
   Tooltip,
   CartesianGrid,
 } from "recharts";
-import { calculate, type Workload } from "./calculator";
-import prices from "./prices.json";
+import { candidates, calculate, type Workload } from "./calculator";
+
 export const usd = (v: number) =>
   v.toLocaleString("en-US", { style: "currency", currency: "USD" });
 export function Dashboard({ rows }: { rows: Workload[] }) {
@@ -43,11 +43,7 @@ export function Dashboard({ rows }: { rows: Workload[] }) {
         ))}
       </div>
       {rows.map((r, i) => {
-        const options = prices
-          .filter((p) => p.model !== r.model)
-          .map((p) => ({ ...p, cost: calculate({ ...r, ...p }).current }))
-          .sort((a, b) => a.cost - b.cost)
-          .slice(0, 3);
+        const options = candidates(r).slice(0, 3);
         const x = costs[i];
         return (
           <article key={i}>
@@ -55,24 +51,35 @@ export function Dashboard({ rows }: { rows: Workload[] }) {
               {i + 1} · {r.model} · {usd(x.current)} → {usd(x.optimized)}
             </h3>
             <p>
+              {x.percent ? `${x.percent}% to ${x.target}` : `Keep ${r.model}`} ·{" "}
+              {usd(x.savings)} monthly savings.{" "}
               {x.optimized > x.current
-                ? "Undo changes that increase spend. "
-                : ""}
-              {options[0].cost < x.current
-                ? "Trial " +
-                  options[0].model +
-                  " on representative requests before switching."
-                : "Keep your current model at these rates."}
+                ? "This configuration increases spend. Keep the baseline."
+                : x.percent
+                  ? "The selected model meets the " +
+                    r.task +
+                    " quality floor. Validate on production examples."
+                  : r.route && !r.automatic
+                    ? "The requested route failed the quality filter."
+                    : "The estimate keeps your current model and applies eligible discounts."}
             </p>
-            <p>Three lowest list prices for this volume, before discounts</p>
+            <p>Lowest qualifying prices for this volume, before discounts</p>
             {options.map((o) => (
               <div className="offer" key={o.model}>
                 <a href={o.source} target="_blank" rel="noreferrer">
-                  {o.model}
+                  {o.model} · Tier {o.grade} ·{" "}
+                  {
+                    [
+                      "",
+                      "Check edge cases",
+                      "Validate complex tasks",
+                      "Check latency and cost",
+                    ][o.grade]
+                  }
                 </a>
                 <b>{usd(o.cost)}</b>
                 <progress
-                  max={Math.max(options[2].cost, 0.00001)}
+                  max={Math.max(options[options.length - 1].cost, 0.00001)}
                   value={o.cost}
                 />
               </div>

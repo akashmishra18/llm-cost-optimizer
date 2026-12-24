@@ -1,6 +1,20 @@
 # LLM Cost Optimizer
 
-Compare estimated monthly text API costs, test a model switch or partial routing, and share an anonymous cost summary. The manual calculator runs without accounts or keys.
+Engineers and founders can compare estimated monthly text API costs, test a model switch or partial routing, and share an anonymous cost summary. The manual calculator runs without accounts or keys.
+
+[Local calculator demo](docs/demo.webm) · Live deployment URL pending
+
+![Landing](docs/start.png)
+![Workload](docs/input.png)
+![Results](docs/results.png)
+
+## Decisions
+
+1. React keeps manual calculation available offline after load. The initial bundle includes charts.
+2. Versioned prices support review but require a release for updates.
+3. Task grades explain the shortlist. Actual quality requires testing.
+4. PostgreSQL serializes quota reservations. Database outages disable AI intake.
+5. Public reports use allowlisted names. Custom names are withheld to protect company details.
 
 ## Local setup
 
@@ -14,12 +28,30 @@ npm run dev --workspace frontend
 Open http://localhost:5173 and check http://localhost:3001/api/health. Health checks the process only. Vite proxies /api to port 3001. Restart the API after changing environment values.
 
 1. In a Supabase project run [schema.sql](backend/schema.sql) in SQL Editor. Set SUPABASE_URL to the project base URL and SUPABASE_SERVICE_ROLE_KEY to its server-only service_role JWT. Leave RLS enabled. Reports and AI quotas use PostgREST.
-2. Create a key in Google AI Studio. Set GEMINI_API_KEY and set GEMINI_MODEL to a generateContent model enabled for your account with structured JSON support. AI_DAILY_LIMIT is the shared UTC call cap (default 50, zero disables usage). Failure to reserve a slot blocks extraction. Set provider billing controls separately. Only submit descriptions suitable for sending to Google.
+2. Create a key in Google AI Studio. Set GEMINI_API_KEY for a dedicated project with gemini-4-neon access. AI_DAILY_LIMIT is the shared UTC call cap (default 50, zero disables usage). Failure to reserve a slot blocks extraction. Set provider billing controls separately. Only submit descriptions suitable for sending to Google.
 3. Verify a sender domain in Resend and create a sending key. Set RESEND_API_KEY and EMAIL_FROM to the key and verified sender address respectively. APP_URL is the frontend origin without trailing slash, locally http://localhost:5173. A successful response means Resend accepted the request. Check delivery events separately.
 4. Run the checks in [TESTS.md](TESTS.md). Verify with a real workload, open the generated link in a private window and test delivery to an inbox you control.
 
 ## Deployment
 
-Connect the repository to Render as a Node web service at repository root. Build with `npm ci && npm run build -w backend`, start with `node backend/dist/server.js`. Configure the backend variables above in Render and use its PORT. Set health path /api/health. On Vercel use repository root, install with `npm ci`, build with `npm run build -w frontend`, output frontend/dist. Set only VITE_API_URL to the HTTPS Render origin without a trailing slash. Set APP_URL on Render to the final Vercel origin. Redeploy and repeat the smoke tests. Public links use /?report=UUID and generic Open Graph metadata.
+Connect the repository to Render as a Node web service at repository root. Build with `npm ci && npm run build -w backend`, start with `node backend/dist/server.js`. Configure the backend variables above in Render and use its PORT. Set health path /api/health. On Vercel use repository root, install with `npm ci`, build with `npm run build -w frontend`, output frontend/dist. Set only VITE_API_URL to the HTTPS Render origin without a trailing slash. Set APP_URL on Render to the final Vercel origin. Redeploy and repeat the smoke tests. Set PUBLIC_API_URL to the Render origin. Share /api/reports/UUID/share for dynamic previews. Reapply schema.sql when upgrading. See render.yaml and vercel.json.
 
-No live deployment or external delivery has been verified. The original PDF was unavailable. Confirm its submission format, deadlines and required evidence before handoff.
+No live deployment or external delivery has been verified. Confirm release date before submitting the public GitHub and deployment URLs.
+
+## Final submission checklist
+
+Checked against the eight-page Meterline Round 1 assignment. Local verification and hosted acceptance are separate.
+
+- [x] Multi-line calculator, persistent fields, six provider groups and task constraints. DeepSeek has two distinct direct offerings. Recheck provider availability during submission week.
+- [x] Multi-line Gemini schema, inferred fields, manual fallback and deterministic estimates. Validate extraction on a dedicated live account.
+- [x] Charts, per-line actions, three eligible alternatives, commitment scenario and threshold-specific follow-up forms.
+- [x] Storage and lead adapters, optional contact metadata, protected public fields, dynamic PNG and Twitter cards. The adapters have simulated external responses in automated tests.
+- [x] Root documents, screenshots, demo, CI workflow and deployment configuration present.
+- [ ] Confirm the six-day window from the actual release. Git must show five distinct in-window dates. Only one is evidenced. Never backdate.
+- [ ] Complete BUILD_LOG.md with six truthful entries, hours and actual dates. Finish personal ratings and review the assisted RETRO.md draft.
+- [ ] Add three genuine buyer interviews per CUSTOMER_CONVERSATIONS.md.
+- [ ] Recheck quality evidence and trial candidates. Resolve the literal three-model requirement if a third native DeepSeek offering becomes available.
+- [ ] Apply backend/schema.sql. Verify AI output, budget exhaustion, email acceptance and receipt, database rows, public field filtering and crawler previews using deployed services.
+- [ ] Publish a public GitHub repository and verify green latest main checks. Confirm the deployment URLs and add the live link above.
+- [ ] Test production on mobile Lighthouse. Minimum performance 85, accessibility 90 and best practices 90.
+- [ ] Submit one Google Form response with the public repository and deployed URL before 11:59 PM IST on the release date plus six days.

@@ -4,6 +4,11 @@ describe("Gemini output validation", () => {
   it("accepts null unknowns", () =>
     expect(
       extractedWorkload.safeParse({
+        task: null,
+        quality: null,
+        cache: null,
+        batch: null,
+        inferred: [],
         provider: null,
         model: null,
         requests: null,
@@ -14,6 +19,11 @@ describe("Gemini output validation", () => {
   it("rejects negative token values", () =>
     expect(
       extractedWorkload.safeParse({
+        task: null,
+        quality: null,
+        cache: null,
+        batch: null,
+        inferred: [],
         provider: "OpenAI",
         model: "x",
         requests: 10,
@@ -21,4 +31,48 @@ describe("Gemini output validation", () => {
         output: 0,
       }).success,
     ).toBe(false));
+});
+import { vi } from "vitest";
+import { extractWorkload } from "./extraction.js";
+it("validates two independent lines with inferred values", async () => {
+  const sample = {
+    provider: null,
+    model: null,
+    requests: 40000,
+    input: null,
+    output: null,
+    task: "Chat",
+    quality: null,
+    batch: null,
+    cache: null,
+    inferred: ["task"],
+  };
+  vi.stubGlobal("fetch", async () =>
+    Response.json({
+      candidates: [
+        {
+          content: {
+            parts: [
+              {
+                text: JSON.stringify([
+                  sample,
+                  {
+                    ...sample,
+                    requests: 200000,
+                    task: "Classification/extraction",
+                  },
+                ]),
+              },
+            ],
+          },
+        },
+      ],
+    }),
+  );
+  try {
+    const rows = await extractWorkload("40k chats and 200k labels", "test");
+    expect(rows.map((r) => r.requests)).toEqual([40000, 200000]);
+  } finally {
+    vi.unstubAllGlobals();
+  }
 });
