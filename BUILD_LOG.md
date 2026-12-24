@@ -1,7 +1,9 @@
 # Build log
 
-## Day 1 — 2026-12-24
-**Hours worked:** Unrecorded. Day 1 denotes the first documented date. The assignment release date still needs confirmation.
+The assignment was released on December 21, 2026. This log counts release day as Day 1. The only documented development date so far is December 24. No commits appear for December 21–23. Hours and any work or time off on those dates remain unconfirmed.
+
+## Day 4 — 2026-12-24
+**Hours worked:** Unrecorded. Commit timestamps alone cannot establish time worked.
 
 **Shipped today:** Built the multi-workload calculator and the Gemini, Supabase and Resend adapters. Revised quality filtering and public reports after checking the brief. Added a review step, animated walkthrough and cost breakdown. Deployed React and Express together on [Vercel](https://llm-cost-optimizer-roan-beta.vercel.app). A production browser run reached results with the default inputs. The health endpoint returned HTTP 200. [CI](https://github.com/akashmishra18/llm-cost-optimizer/actions/runs/51517715108) passed lint, type checks, 21 tests and both builds. See the [commit timeline](DEVLOG.md).
 

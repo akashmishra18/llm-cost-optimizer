@@ -51,7 +51,7 @@ Checked against the eight-page Meterline Round 1 assignment. Local verification 
 - [x] Charts, per-line actions, three eligible alternatives, commitment scenario and threshold-specific follow-up forms.
 - [x] Storage and lead adapters, optional contact metadata, protected public fields, dynamic PNG and Twitter cards. The adapters have simulated external responses in automated tests.
 - [x] Root documents, screenshots, demo, CI workflow and deployment configuration present.
-- [ ] Confirm the six-day window from the actual release. Git must show five distinct in-window dates. Only one is evidenced. Never backdate.
+- [ ] Git must show five distinct development dates in the assignment window. Only December 24 is evidenced. The confirmed release date is December 21, 2026.
 - [ ] Complete [BUILD_LOG.md](BUILD_LOG.md) with six truthful entries, hours and actual dates. See [DEVLOG.md](DEVLOG.md) for the commit timeline. Finish personal ratings and review the assisted RETRO.md draft.
 - [ ] Add three genuine buyer interviews per CUSTOMER_CONVERSATIONS.md.
 - [ ] Recheck quality evidence and trial candidates. Resolve the literal three-model requirement if a third native DeepSeek offering becomes available.
@@ -59,4 +59,4 @@ Checked against the eight-page Meterline Round 1 assignment. Local verification 
 - [x] Verified the deployed calculator, API health and [production commit checks](https://github.com/akashmishra18/llm-cost-optimizer/actions/runs/51517715108).
 - [x] Confirmed [public repository](https://github.com/akashmishra18/llm-cost-optimizer) visibility on GitHub.
 - [ ] Test production on mobile Lighthouse. Minimum performance 85, accessibility 90 and best practices 90.
-- [ ] Submit one Google Form response with the public repository and deployed URL before 11:59 PM IST on the release date plus six days.
+- [ ] Submit one Google Form response with the public repository and deployed URL by December 27, 2026 at 11:59 PM IST (release date plus six days).
